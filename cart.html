@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailored - Keranjang Belanja</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        #page-header.cart-header {
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=2070&auto=format&fit=crop');
+        }
+
+        #cart {
+            overflow-x: auto; 
+            padding: 60px 80px;
+        }
+
+        #cart table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            white-space: nowrap;
+        }
+
+        #cart table img {
+            width: 70px;
+            border-radius: 5px;
+        }
+
+        #cart table td:nth-child(1) { width: 100px; text-align: center; } /* Remove */
+        #cart table td:nth-child(2) { width: 150px; text-align: center; } /* Image */
+        #cart table td:nth-child(3) { width: 250px; text-align: left; }   /* Product Name */
+        #cart table td:nth-child(4), 
+        #cart table td:nth-child(5), 
+        #cart table td:nth-child(6) { width: 150px; text-align: center; } /* Price, Qty, Subtotal */
+
+        #cart table thead {
+            border: 1px solid #e2e9e1;
+            border-left: none;
+            border-right: none;
+        }
+
+        #cart table thead td {
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 13px;
+            padding: 18px 0;
+            color: #333;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #cart table tbody tr td {
+            padding-top: 15px;
+            padding-bottom: 15px; 
+            font-size: 14px;
+            color: #555;
+        }
+
+        #cart table tbody td i {
+            font-size: 20px;
+            color: #333;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        #cart table tbody td i:hover { color: #c5a059; }
+
+        #cart table tbody input {
+            width: 50px;
+            padding: 10px 5px 10px 15px;
+            font-size: 16px;
+            border: 1px solid #e1e1e1;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #cart-add {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 40px 80px;
+        }
+
+        #coupon {
+            width: 50%;
+            margin-bottom: 30px;
+        }
+
+        #coupon h3, #subtotal h3 {
+            padding-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+        }
+
+        #coupon input {
+            padding: 10px 20px;
+            outline: none;
+            width: 60%;
+            margin-right: 10px;
+            border: 1px solid #e2e9e1;
+        }
+
+        #subtotal {
+            width: 40%;
+            margin-bottom: 30px;
+            border: 1px solid #e2e9e1;
+            padding: 30px;
+            background-color: #fff; 
+            border-radius: 8px;
+        }
+
+        #subtotal table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        #subtotal table td {
+            width: 50%;
+            border: 1px solid #e2e9e1;
+            padding: 10px;
+            font-size: 13px;
+        }
+        
+        button.checkout-btn {
+            background-color: #c5a059;
+            color: #fff;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.2s;
+            border-radius: 4px;
+        }
+        button.checkout-btn:hover { background-color: #a38243; }
+
+        @media (max-width: 799px) {
+            #cart { padding: 40px 20px; }
+            #cart-add { padding: 40px 20px; flex-direction: column; }
+            #coupon { width: 100%; }
+            #subtotal { width: 100%; padding: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section id="header">
+    <a href="#"><img src="img/LOGO Tailored.png" class="logo" alt="Logo" style="filter: brightness(0.2); width:100px;"></a>
+    <div>
+        <ul id="navbar">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            
+            <li id="lg-bag">
+                <a href="cart.html">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cart-count" class="cart-badge">0</span>
+                </a>
+            </li>
+            
+            <a href="#" id="close"><i class="fa-solid fa-xmark"></i></a>
+        </ul>
+    </div>
+    <div id="mobile">
+        <a href="cart.html" style="margin-right: 15px;">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span id="mobile-cart-count" class="cart-badge">0</span>
+        </a>
+        <i id="bar" class="fas fa-outdent"></i>
+    </div>
+</section>
+
+    <section id="page-header" class="cart-header">
+        <h2>#mycart</h2>
+        <p>Periksa kembali belanjaan Anda sebelum checkout</p>
+    </section>
+
+    <section id="cart" class="section-p1">
+        <table width="100%">
+            <thead>
+                <tr>
+                    <td>Hapus</td>
+                    <td>Gambar</td>
+                    <td>Produk</td>
+                    <td>Harga</td>
+                    <td>Jumlah</td>
+                    <td>Subtotal</td>
+                </tr>
+            </thead>
+            <tbody id="cart-body">
+                </tbody>
+        </table>
+    </section>
+
+    <section id="cart-add" class="section-p1">
+        <div id="coupon">
+            <h3>Punya Kupon?</h3>
+            <div>
+                <input type="text" placeholder="Masukkan kode kupon">
+                <button class="normal">Pakai</button>
+            </div>
+        </div>
+        <div id="subtotal">
+            <h3>Total Keranjang</h3>
+            <table>
+                <tr>
+                    <td>Subtotal Cart</td>
+                    <td id="cart-subtotal">Rp 0</td>
+                </tr>
+                <tr>
+                    <td>Pengiriman</td>
+                    <td>Gratis</td>
+                </tr>
+                <tr>
+                    <td><strong>Total Akhir</strong></td>
+                    <td><strong id="cart-total" style="font-size: 18px; color: #c5a059;">Rp 0</strong></td>
+                </tr>
+            </table>
+            <button class="checkout-btn" onclick="window.location.href='checkout.html'">Lanjut ke Pembayaran</button>
+        </div>
+    </section>
+
+    <footer class="section-p1">
+        <div class="col">
+            <img class="logo" src="img/LOGO Tailored.png" alt="" style="width:100px; margin-bottom: 20px;">
+            <h4>Contact</h4>
+            <p><strong>Address:</strong> Universitas Negeri Jakarta</p>
+            <p><strong>Phone:</strong> 0812 8888 6767</p>
+        </div>
+        <div class="copyright">
+            <p>© 2024, Tailored - Aesthetic Ecommerce</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="style.js"></script>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const cartBody = document.getElementById('cart-body');
+        const subtotalEl = document.getElementById('cart-subtotal');
+        const totalEl = document.getElementById('cart-total');
+
+        function renderCart() {
+            cartBody.innerHTML = '';
+            let totalPrice = 0;
+
+            if (cart.length === 0) {
+                cartBody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 40px; font-style:italic;">Keranjang Anda masih kosong.<br><a href="shop.html" style="text-decoration:underline; color:#c5a059;">Belanja sekarang</a></td></tr>';
+                if(subtotalEl) subtotalEl.innerText = "Rp 0";
+                if(totalEl) totalEl.innerText = "Rp 0";
+            } else {
+                cart.forEach((item, index) => {
+                    let priceClean = String(item.price).replace(/[^0-9]/g, ''); 
+                    let priceNum = parseFloat(priceClean);
+                    let subtotalNum = priceNum * item.quantity;
+                    totalPrice += subtotalNum;
+                    let subtotalString = "Rp " + subtotalNum.toLocaleString('id-ID');
+
+                    let row = `
+                        <tr>
+                            <td><a href="#" onclick="removeItem(${index})"><i class="far fa-times-circle"></i></a></td>
+                            <td><img src="${item.img}" alt=""></td>
+                            <td style="line-height:1.5;">${item.name}<br><small style="color:#888;">Size: ${item.size}</small></td>
+                            <td>${item.price}</td>
+                            <td><input type="number" value="${item.quantity}" min="1" onchange="updateQuantity(${index}, this.value)"></td>
+                            <td style="font-weight:600; color:#333;">${subtotalString}</td>
+                        </tr>
+                    `;
+                    cartBody.innerHTML += row;
+                });
+            }
+
+            let finalTotalString = "Rp " + totalPrice.toLocaleString('id-ID');
+            if(subtotalEl) subtotalEl.innerText = finalTotalString;
+            if(totalEl) totalEl.innerText = finalTotalString;
+
+            if(typeof updateCartCount === 'function') {
+                updateCartCount(); 
+            }
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart(); // Ini akan memanggil updateCartCount() di atas
+        }
+
+        function updateQuantity(index, newQty) {
+            if (newQty < 1) return;
+            cart[index].quantity = parseInt(newQty);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        renderCart();
+    </script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailored - Timeless Fashion</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        #hero {
+            background-color: #4a4a4a; 
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('img/assortment-beige-tone-colored-pants.jpg');
+            height: 90vh; 
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 80px;
+        }
+
+        #hero h4 {
+            padding-bottom: 15px;
+            color: #fff;
+            font-size: 20px;
+            font-style: italic;
+            font-weight: 400;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        #hero h1 {
+            color: #fff;
+            font-size: 64px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        #hero p {
+            color: #f0f0f0;
+            font-size: 16px;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        #hero button {
+            background-color: transparent;
+            color: #fff; 
+            border: 1px solid #fff;
+            padding: 14px 40px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+            background-image: none; 
+        }
+
+        #hero button:hover {
+            background-color: #fff;
+            color: #333;
+            border-color: #fff;
+        }
+
+        #feature {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 60px 80px;
+            background-color: #fff;
+        }
+
+        #feature .fe-box {
+            width: 200px;
+            text-align: center;
+            padding: 30px 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f0f0f0;
+            border-radius: 8px;
+            margin: 0;
+            transition: all 0.3s ease;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        #feature .fe-box:hover {
+            box-shadow: 0 10px 25px rgba(197, 160, 89, 0.15);
+            transform: translateY(-8px);
+            border-color: #c5a059;
+        }
+
+        #feature .fe-box i {
+            font-size: 32px;
+            color: #c5a059;
+            margin-bottom: 15px;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        #feature .fe-box:hover i {
+            transform: scale(1.1);
+        }
+
+        #feature .fe-box h6 {
+            display: inline-block;
+            padding: 8px 12px;
+            line-height: 1;
+            border-radius: 4px;
+            color: #333;
+            background-color: #faf9f6;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 799px) {
+            #hero { padding: 0 20px; height: 70vh; background-position: center; }
+            #feature { justify-content: space-between; padding: 40px 20px; }
+            #feature .fe-box { width: 48%; margin-bottom: 15px; }
+            #hero h1 { font-size: 38px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section id="header">
+        <a href="index.html"><img src="img/LOGO Tailored.png" class="logo" alt="Logo" style="width: 100px;"></a>
+        <div>
+            <ul id="navbar">
+                <li><a class="active" href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li id="lg-bag">
+                    <a href="cart.html">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span id="cart-count" class="cart-badge" style="display:none;">0</span>
+                    </a>
+                </li>
+                <a href="#" id="close"><i class="fa-solid fa-xmark"></i></a>
+            </ul>
+        </div>
+        <div id="mobile">
+            <a href="cart.html" style="margin-right: 15px;">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="mobile-cart-count" class="cart-badge" style="display:none;">0</span>
+            </a>
+            <i id="bar" class="fas fa-outdent"></i>
+        </div>
+    </section>
+
+    <section id="hero-carousel">
+        <div class="hero-slide active" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('img/assortment-beige-tone-colored-pants.jpg');">
+            <div class="hero-content">
+                <h4>New Arrival Collection</h4>
+                <h1>Elevate Your<br>Everyday Style</h1>
+                <p>Temukan busana yang mendefinisikan jati diri Anda.</p>
+                <button onclick="window.location.href='shop.html';">EXPLORE NOW</button>
+            </div>
+        </div>
+
+        <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1523381294911-8d3cead13475?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+            <div class="hero-content">
+                <h4>Summer Sale</h4>
+                <h1>Discount Up To<br><span>50% Off</span> This Week</h1>
+                <p>Penawaran terbatas untuk koleksi musim panas.</p>
+                <button onclick="window.location.href='shop.html';">SHOP SALE</button>
+            </div>
+        </div>
+
+        <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=2071&auto=format&fit=crop');">
+            <div class="hero-content">
+                <h4>Premium Quality</h4>
+                <h1>Timeless &<br>Sustainable Fashion</h1>
+                <p>Bahan berkualitas tinggi yang nyaman dipakai seharian.</p>
+                <button onclick="window.location.href='shop.html';">VIEW COLLECTION</button>
+            </div>
+        </div>
+
+        <button class="slider-btn prev-btn" onclick="moveSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="slider-btn next-btn" onclick="moveSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
+        
+        <div class="slider-indicators">
+            <span class="dot active" onclick="currentSlide(0)"></span>
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+        </div>
+    </section>
+    <section id="feature">
+        <div class="fe-box">
+            <i class="fa-solid fa-truck-fast"></i>
+            <h6>Free Shipping</h6>
+        </div>
+        <div class="fe-box">
+            <i class="fa-solid fa-box-open"></i>
+            <h6>Online Order</h6>
+        </div>
+        <div class="fe-box">
+            <i class="fa-solid fa-piggy-bank"></i>
+            <h6>Save Money</h6>
+        </div>
+        <div class="fe-box">
+            <i class="fa-solid fa-headset"></i>
+            <h6>24/7 Support</h6>
+        </div>
+    </section>
+
+    <section id="product1" class="section-p1">
+        <h2>Curated For You</h2>
+        <p>Koleksi pilihan musim ini dengan desain modern.</p>
+        <div class="pro-container">
+            
+            <div class="pro" onclick="window.location.href='sproduct.html?id=0';">
+                <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="">
+                <div class="des">
+                    <span>Tailored Collection</span>
+                    <h5>Minimalist White Tee</h5>
+                    <div class="star"><i class="fas fa-star" style="color:#e0bd75;"></i><i class="fas fa-star" style="color:#e0bd75;"></i><i class="fas fa-star" style="color:#e0bd75;"></i><i class="fas fa-star" style="color:#e0bd75;"></i><i class="fas fa-star" style="color:#e0bd75;"></i></div>
+                    <h4>Rp 499.000</h4>
+                </div>
+                <a href="#" class="cart-btn"><i class="fa-solid fa-cart-shopping"></i></a>
+            </div>
+
+            <div class="pro" onclick="window.location.href='sproduct.html?id=1';">
+                <img src="https://preloved.co.id/_ipx/w_800,f_webp,q_80,fit_cover/https://assets.preloved.co.id/products/55617/41674e02-45b5-406d-abbd-75be86841a98.jpg" alt="">
+                <div class="des">
+                    <span>Tailored Collection</span>
+                    <h5>Classic Leather Jacket</h5>
+                    <div class="star"><i class="fas fa-star" style="color:#e0bd75;"></i><i class="fas fa-star" style="color:#e0bd75;"></i><i class="fas fa-star" style="color:#e0bd75;"></i><i class="fas fa-star" style="color:#e0bd75;"></i><i class="fas fa-star" style="color:#e0bd75;"></i></div>
+                    <h4>Rp 1.799.000</h4>
+                </div>
+                <a href="#" class="cart-btn"><i class="fa-solid fa-cart-shopping"></i></a>
+            </div>
+
+            <div class="pro" onclick="window.location.href='sproduct.html?id=2';">
+                <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="">
+                <div class="des">
+                    <span>Tailored Collection</span>
+                    <h5>Urban Black T-Shirt</h5>
+                    <div class="star"><i class="fas fa-star" style="color:#e0bd75;"></i><i class="fas fa-star" style="color:#e0bd75;"></i><i class="fas fa-star" style="color:#e0bd75;"></i><i class="fas fa-star" style="color:#e0bd75;"></i><i class="fas fa-star" style="color:#e0bd75;"></i></div>
+                    <h4>Rp 649.000</h4>
+                </div>
+                <a href="#" class="cart-btn"><i class="fa-solid fa-cart-shopping"></i></a>
+            </div>
+
+            <div class="pro" onclick="window.location.href='sproduct.html?id=3';">
+                <img src="https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/456589/item/goods_00_456589_3x4.jpg?width=600" alt="">
+                <div class="des">
+                    <span>Tailored Collection</span>
+                    <h5>Classic White Shirt</h5>
+                    <div class="star"><i class="fas fa-star" style="color:#e0bd75;"></i><i class="fas fa-star" style="color:#e0bd75;"></i><i class="fas fa-star" style="color:#e0bd75;"></i><i class="fas fa-star" style="color:#e0bd75;"></i><i class="fas fa-star" style="color:#e0bd75;"></i></div>
+                    <h4>Rp 799.000</h4>
+                </div>
+                <a href="#" class="cart-btn"><i class="fa-solid fa-cart-shopping"></i></a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="banner" class="section-m1">
+        <h4>Repair Services</h4>
+        <h2>Up to <span>70% Off</span> - All T-Shirts & Accessories</h2>
+        <button class="normal" onclick="window.location.href='shop.html';">Explore More</button>
+    </section>
+
+    <section id="newsletter" class="section-p1 section-m1">
+        <div class="newstext">
+            <h4>Sign Up For Newsletters</h4>
+            <p>Get E-mail updates about our latest shop and <span>special offers.</span></p>
+        </div>
+        <div class="form">
+            <input type="text" placeholder="Your email address">
+            <button class="normal">Sign Up</button>
+        </div>
+    </section>
+
+    <footer class="section-p1">
+        <div class="col">
+            <img class="logo" src="img/LOGO Tailored.png" alt="" style="width:100px; margin-bottom: 20px;">
+            <h4>Contact</h4>
+            <p><strong>Address:</strong> Universitas Negeri Jakarta</p>
+            <p><strong>Phone:</strong> 0812 8888 6767</p>
+            <p><strong>Email:</strong> aysarrayya@gmail.com</p>
+            <div class="follow">
+                <h4>Follow us</h4>
+                <div class="icon">
+                    <i class="fab fa-facebook-f"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <h4>About</h4>
+            <a href="about.html">About Us</a>
+            <a href="#">Delivery Information</a>
+            <a href="#">Privacy Policy</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+        <div class="col">
+            <h4>My Account</h4>
+            <a href="#">Sign In</a>
+            <a href="cart.html">View Cart</a>
+            <a href="#">Track My Order</a>
+        </div>
+
+        <div class="copyright">
+            <p>© 2024, Tailored - Aesthetic Ecommerce</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="style.js"></script>
+</body>
+
+</html>

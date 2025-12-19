@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailored - Product Detail</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        #prodetails {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        #prodetails .single-pro-image {
+            width: 40%;
+            margin-right: 50px;
+        }
+
+        .small-img-group {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .small-img-col {
+            flex-basis: 24%;
+            cursor: pointer;
+        }
+
+        #prodetails .single-pro-details {
+            width: 50%;
+            padding-top: 30px;
+        }
+
+        #prodetails .single-pro-details h6 {
+            font-size: 14px;
+            color: #ccc; 
+            padding-bottom: 20px; 
+            letter-spacing: 1px;
+        }
+
+        #prodetails .single-pro-details h4 {
+            font-size: 28px; 
+            padding-bottom: 20px; 
+            color: #333;
+        }
+
+        #prodetails .single-pro-details h2 {
+            font-size: 46px; 
+            color: #c5a059; 
+            padding-bottom: 20px; 
+        }
+
+        #prodetails .single-pro-details select {
+            display: block;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            outline: none;
+            border: 1px solid #e1e1e1;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #prodetails .single-pro-details input {
+            width: 50px;
+            height: 47px;
+            padding-left: 10px;
+            font-size: 16px;
+            margin-right: 10px;
+            outline: none;
+            border: 1px solid #e1e1e1;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #prodetails .single-pro-details input:focus {
+            border: 1px solid #c5a059;
+        }
+
+        #prodetails .single-pro-details span {
+            line-height: 25px;
+            color: #555;
+            font-size: 15px;
+        }
+
+        /* Responsif HP */
+        @media (max-width: 799px) {
+            #prodetails { display: flex; flex-direction: column; }
+            #prodetails .single-pro-image { width: 100%; margin-right: 0px; }
+            #prodetails .single-pro-details { width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section id="header">
+        <a href="#"><img src="img/LOGO Tailored.png" class="logo" alt="Logo" style="filter: brightness(0.2); width:100px;"></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a class="active" href="shop.html">Shop</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li id="lg-bag">
+                    <a href="cart.html">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span id="cart-count" class="cart-badge" style="display:none;">0</span>
+                    </a>
+                </li>
+                <a href="#" id="close"><i class="fa-solid fa-xmark"></i></a>
+            </ul>
+        </div>
+        <div id="mobile">
+            <a href="cart.html" style="margin-right: 15px;">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="mobile-cart-count" class="cart-badge" style="display:none;">0</span>
+            </a>
+            <i id="bar" class="fas fa-outdent"></i>
+        </div>
+    </section>
+
+    <section id="prodetails" class="section-p1">
+        <div class="single-pro-image">
+            <img src="" width="100%" id="MainImg" alt="Product Image" style="border-radius: 10px; margin-bottom: 10px;">
+            <div class="small-img-group">
+                <div class="small-img-col"><img src="" width="100%" class="small-img" id="small-img-1" alt="" style="border-radius: 5px;"></div>
+                <div class="small-img-col"><img src="" width="100%" class="small-img" id="small-img-2" alt="" style="border-radius: 5px;"></div>
+                <div class="small-img-col"><img src="" width="100%" class="small-img" id="small-img-3" alt="" style="border-radius: 5px;"></div>
+                <div class="small-img-col"><img src="" width="100%" class="small-img" id="small-img-4" alt="" style="border-radius: 5px;"></div>
+            </div>
+        </div>
+
+        <div class="single-pro-details">
+            <h6 id="pro-brand">Home / Collection</h6>
+            <h4 id="pro-name">Product Name</h4>
+            <h2 id="pro-price">Rp 0</h2>
+            <select>
+                <option>Select Size</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+            </select>
+            <input type="number" value="1" min="1">
+            <button class="normal">Add To Cart</button>
+            <h4 style="margin-top: 40px;">Product Details</h4>
+            <span id="pro-desc">
+                Bahan berkualitas premium yang nyaman digunakan sehari-hari. Desain abadi (timeless) yang cocok dipadukan dengan berbagai gaya.
+            </span>
+        </div>
+    </section>
+
+    <section id="product1" class="section-p1">
+        <h2 style="text-align: center; margin-bottom: 40px;">You May Also Like</h2>
+        <div class="pro-container">
+            <div class="pro" onclick="window.location.href='sproduct.html?id=1';">
+                <img src="https://preloved.co.id/_ipx/w_800,f_webp,q_80,fit_cover/https://assets.preloved.co.id/products/55617/41674e02-45b5-406d-abbd-75be86841a98.jpg" alt="">
+                <div class="des">
+                    <span>Tailored Collection</span>
+                    <h5>Classic Leather Jacket</h5>
+                    <div class="star">
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                    </div>
+                    <h4>Rp 1.799.000</h4>
+                </div>
+                <a href="#"><i class="fa-solid fa-cart-shopping cart" style="border:none; background:#f5f5f5; border-radius:50%; width:40px; height:40px; line-height:40px; position:absolute; bottom:20px; right:10px; color:#333;"></i></a>
+            </div>
+
+            <div class="pro" onclick="window.location.href='sproduct.html?id=2';">
+                <img src="https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="">
+                <div class="des">
+                    <span>Tailored Collection</span>
+                    <h5>Regular Fit Blue Jeans</h5>
+                    <div class="star">
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                    </div>
+                    <h4>Rp 999.000</h4>
+                </div>
+                <a href="#"><i class="fa-solid fa-cart-shopping cart" style="border:none; background:#f5f5f5; border-radius:50%; width:40px; height:40px; line-height:40px; position:absolute; bottom:20px; right:10px; color:#333;"></i></a>
+            </div>
+
+            <div class="pro" onclick="window.location.href='sproduct.html?id=3';">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="">
+                <div class="des">
+                    <span>Tailored Collection</span>
+                    <h5>Sporty Red Sneakers</h5>
+                    <div class="star">
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                    </div>
+                    <h4>Rp 1.699.000</h4>
+                </div>
+                <a href="#"><i class="fa-solid fa-cart-shopping cart" style="border:none; background:#f5f5f5; border-radius:50%; width:40px; height:40px; line-height:40px; position:absolute; bottom:20px; right:10px; color:#333;"></i></a>
+            </div>
+            
+            <div class="pro" onclick="window.location.href='sproduct.html?id=0';">
+                <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="">
+                <div class="des">
+                    <span>Tailored Collection</span>
+                    <h5>Minimalist White Tee</h5>
+                    <div class="star">
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                        <i class="fas fa-star" style="color:#c5a059; font-size:12px;"></i>
+                    </div>
+                    <h4>Rp 499.000</h4>
+                </div>
+                <a href="#"><i class="fa-solid fa-cart-shopping cart" style="border:none; background:#f5f5f5; border-radius:50%; width:40px; height:40px; line-height:40px; position:absolute; bottom:20px; right:10px; color:#333;"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="section-p1">
+        <div class="col">
+            <img class="logo" src="img/LOGO Tailored.png" alt="" style="width:100px; margin-bottom: 20px;">
+            <h4>Contact</h4>
+            <p><strong>Address:</strong> Universitas Negeri Jakarta</p>
+            <p><strong>Phone:</strong> 0812 8888 6767</p>
+        </div>
+        <div class="copyright">
+            <p>© 2024, Tailored - Aesthetic Ecommerce</p>
+        </div>
+    </footer>
+
+    <script src="style.js"></script>
+
+    <script>
+    // DATABASE PRODUK BARU (Hanya Baju & Kaos)
+    // ID diurutkan ulang dari 0 sampai 10
+    var products = [
+        // 0
+        { id: 0, brand: "Tailored Collection", name: "Minimalist White Tee", price: "Rp 499.000", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTgUGNN_v70mXLUZFozOEbUnncH-QYX2FxtA&s", desc: "Kaos putih minimalis klasik berbahan 100% katun organik. Essential item untuk gaya kasual." },
+        // 1
+        { id: 1, brand: "Tailored Collection", name: "Classic Leather Jacket", price: "Rp 1.799.000", img: "https://preloved.co.id/_ipx/w_800,f_webp,q_80,fit_cover/https://assets.preloved.co.id/products/55617/41674e02-45b5-406d-abbd-75be86841a98.jpg", desc: "Jaket kulit asli dengan sentuhan vintage yang elegan. Tahan lama dan semakin berkarakter seiring waktu." },
+        // 2
+        { id: 2, brand: "Tailored Collection", name: "Urban Black T-Shirt", price: "Rp 649.000", img: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80", desc: "Kaos hitam bergaya urban dengan potongan relaxed fit. Cocok untuk hangout." },
+        // 3
+        { id: 3, brand: "Tailored Collection", name: "Classic White Shirt", price: "Rp 799.000", img: "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/456589/item/goods_00_456589_3x4.jpg?width=600", desc: "Kemeja putih formal berbahan katun premium. Pilihan tepat untuk ke kantor atau acara resmi." },
+        // 4
+        { id: 4, brand: "Tailored Collection", name: "Floral Vacation Shirt", price: "Rp 899.000", img: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80", desc: "Kemeja motif floral ringan yang breathable. Sempurna untuk liburan musim panas." },
+        // 5
+        { id: 5, brand: "Tailored Collection", name: "Vintage Leather Jacket", price: "Rp 1.799.000", img: "https://media-assets.grailed.com/prd/listing/temp/3e6afc2bdfa44e61966ca637780f2fe5", desc: "Jaket kulit dengan detail finishing rustic. Memberikan kesan maskulin dan tangguh." },
+        // 6
+        { id: 6, brand: "Tailored Collection", name: "Sporty Grey Hoodie", price: "Rp 1.299.000", img: "https://image.uniqlo.com/UQ/ST3/WesternCommon/imagesgoods/460324/sub/goods_460324_sub14_3x4.jpg?width=600", desc: "Hoodie abu-abu tebal yang hangat. Nyaman digunakan setelah olahraga atau saat cuaca dingin." },
+        // 7
+        { id: 7, brand: "Tailored Collection", name: "Knitted Beige Sweater", price: "Rp 999.000", img: "https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80", desc: "Sweater rajut warna beige yang lembut di kulit. Memberikan tampilan soft dan elegan." },
+        // 9
+        { id: 9, brand: "Tailored Collection", name: "Gym Sport Bra", price: "Rp 649.000", img: "https://images.unsplash.com/photo-1518310383802-640c2de311b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80", desc: "Sport bra dengan daya topang maksimal untuk kenyamanan saat latihan intensitas tinggi." },
+    ];
+
+    // --- LOGIKA RENDER HALAMAN (Sama seperti sebelumnya, tidak perlu diubah) ---
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get('id');
+    let currentProduct = products[0];
+
+    if (productId !== null && products[productId]) {
+        currentProduct = products[productId];
+        
+        document.getElementById('MainImg').src = currentProduct.img;
+        let smallImgs = document.getElementsByClassName('small-img');
+        for(let img of smallImgs) { img.src = currentProduct.img; }
+        
+        document.getElementById('pro-brand').innerText = "Home / " + currentProduct.brand;
+        document.getElementById('pro-name').innerText = currentProduct.name;
+        document.getElementById('pro-price').innerText = currentProduct.price; 
+        
+        if(currentProduct.desc) {
+            document.getElementById('pro-desc').innerText = currentProduct.desc;
+        }
+    }
+
+    // --- LOGIKA ADD TO CART + UPDATE BADGE ---
+    const addToCartBtn = document.querySelector('button.normal');
+    const sizeSelect = document.querySelector('select');
+    const qtyInput = document.querySelector('input[type="number"]');
+
+    if(addToCartBtn) {
+        addToCartBtn.addEventListener('click', () => {
+            const size = sizeSelect.value;
+            const qty = parseInt(qtyInput.value);
+
+            if (size === "Select Size") {
+                alert("Mohon pilih ukuran terlebih dahulu!");
+                return;
+            }
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            const newItem = {
+                id: currentProduct.id,
+                name: currentProduct.name,
+                price: currentProduct.price,
+                img: currentProduct.img,
+                size: size,
+                quantity: qty
+            };
+
+            const existingIndex = cart.findIndex(item => item.id === newItem.id && item.size === newItem.size);
+            
+            if (existingIndex > -1) {
+                cart[existingIndex].quantity += qty;
+            } else {
+                cart.push(newItem);
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert("Produk berhasil masuk keranjang!");
+
+            updateCartCount(); // Update badge header langsung
+        });
+    }
+
+    // --- FUNGSI UPDATE KERANJANG (Lokal) ---
+    function updateCartCount() {
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let totalQty = 0;
+        cart.forEach(item => totalQty += item.quantity);
+        
+        const desktopBadge = document.getElementById('cart-count');
+        if (desktopBadge) {
+            desktopBadge.innerText = totalQty;
+            desktopBadge.style.display = totalQty > 0 ? 'inline-block' : 'none';
+        }
+
+        const mobileBadge = document.getElementById('mobile-cart-count');
+        if (mobileBadge) {
+            mobileBadge.innerText = totalQty;
+            mobileBadge.style.display = totalQty > 0 ? 'inline-block' : 'none';
+        }
+    }
+    
+    document.addEventListener('DOMContentLoaded', updateCartCount);
+
+    var MainImg = document.getElementById("MainImg");
+    var smallimg = document.getElementsByClassName("small-img");
+    smallimg[0].onclick = function(){ MainImg.src = smallimg[0].src; }
+    smallimg[1].onclick = function(){ MainImg.src = smallimg[1].src; }
+    smallimg[2].onclick = function(){ MainImg.src = smallimg[2].src; }
+    smallimg[3].onclick = function(){ MainImg.src = smallimg[3].src; }
+</script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailored - Checkout</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        #page-header.checkout-header {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?q=80&w=2070&auto=format&fit=crop');
+        }
+
+        #checkout {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 60px 80px;
+            flex-wrap: wrap;
+        }
+
+        .checkout-form {
+            width: 55%;
+        }
+
+        .checkout-form h4 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 1px solid #e1e1e1;
+            padding-bottom: 10px;
+        }
+
+        .checkout-form form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .checkout-form label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .checkout-form input, 
+        .checkout-form select,
+        .checkout-form textarea {
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 1px solid #e1e1e1;
+            outline: none;
+            border-radius: 4px;
+            font-family: 'Poppins', sans-serif;
+
+            background-color: #fff;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .checkout-form input:focus,
+        .checkout-form textarea:focus {
+            border-color: #c5a059;
+        }
+
+        .checkout-summary {
+            width: 40%;
+            background-color: #fff;
+            padding: 30px;
+            border: 1px solid #e1e1e1;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 100px;
+        }
+
+        .checkout-summary h4 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e1e1e1;
+            color: #333;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #555;
+            align-items: center;
+        }
+        
+        .order-item img {
+            width: 50px;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        
+        .item-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .order-total {
+            border-top: 2px dashed #e1e1e1;
+            margin-top: 20px;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-total h3 {
+            font-size: 22px;
+            color: #c5a059; /* Warna Emas */
+            margin: 0;
+        }
+
+        .payment-method {
+            margin-top: 25px;
+        }
+        
+        .payment-option {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .payment-option input {
+            margin-right: 10px;
+            accent-color: #c5a059;
+            width: 18px;
+            height: 18px;
+        }
+
+        button.place-order {
+            background-color: #c5a059;
+            color: #fff;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        button.place-order:hover {
+            background-color: #a38243;
+        }
+
+        @media (max-width: 799px) {
+            #checkout { padding: 40px 20px; flex-direction: column-reverse; } /* Form di bawah ringkasan di HP */
+            .checkout-form { width: 100%; margin-top: 40px;}
+            .checkout-summary { width: 100%; position: static; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section id="header">
+    <a href="#"><img src="img/LOGO Tailored.png" class="logo" alt="Logo" style="filter: brightness(0.2); width:100px;"></a>
+    <div>
+        <ul id="navbar">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            
+            <li id="lg-bag">
+                <a href="cart.html">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cart-count" class="cart-badge">0</span>
+                </a>
+            </li>
+            
+            <a href="#" id="close"><i class="fa-solid fa-xmark"></i></a>
+        </ul>
+    </div>
+    <div id="mobile">
+        <a href="cart.html" style="margin-right: 15px;">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span id="mobile-cart-count" class="cart-badge">0</span>
+        </a>
+        <i id="bar" class="fas fa-outdent"></i>
+    </div>
+</section>
+
+    <section id="page-header" class="checkout-header">
+        <h2>#SecureCheckout</h2>
+        <p>Selesaikan pesanan Anda dengan aman dan cepat</p>
+    </section>
+
+    <section id="checkout">
+        
+        <div class="checkout-form">
+            <h4>Detail Pengiriman</h4>
+            <form id="paymentForm">
+                <label>Nama Penerima *</label>
+                <input type="text" placeholder="Nama Lengkap Anda" required>
+                
+                <label>Nomor WhatsApp *</label>
+                <input type="number" placeholder="Contoh: 0812xxxxxxxx" required>
+                
+                <label>Alamat Email</label>
+                <input type="email" placeholder="email@contoh.com">
+
+                <label>Alamat Lengkap *</label>
+                <input type="text" placeholder="Nama Jalan, Nomor Rumah, RT/RW" required>
+                
+                <div style="display: flex; gap: 15px;">
+                    <input type="text" placeholder="Kecamatan/Kota" style="width: 50%;" required>
+                    <input type="number" placeholder="Kode Pos" style="width: 50%;" required>
+                </div>
+
+                <label>Catatan Pesanan (Opsional)</label>
+                <textarea rows="4" placeholder="Misal: Titip di pos satpam, atau warna cadangan..."></textarea>
+            </form>
+        </div>
+
+        <div class="checkout-summary">
+            <h4>Ringkasan Pesanan</h4>
+            <div id="order-items">
+                </div>
+            
+            <div class="order-total">
+                <span>Total Tagihan</span>
+                <h3 id="final-total">Rp 0</h3>
+            </div>
+
+            <div class="payment-method">
+                <h4 style="font-size: 16px; margin-bottom: 15px; border:none; padding:0;">Metode Pembayaran</h4>
+                <div class="payment-option">
+                    <input type="radio" id="bank" name="payment" value="bank" checked>
+                    <label for="bank">Transfer Bank (BCA/Mandiri)</label>
+                </div>
+                <div class="payment-option">
+                    <input type="radio" id="qris" name="payment" value="qris">
+                    <label for="qris">QRIS (GoPay/OVO/Dana)</label>
+                </div>
+                <div class="payment-option">
+                    <input type="radio" id="cod" name="payment" value="cod">
+                    <label for="cod">Bayar di Tempat (COD)</label>
+                </div>
+            </div>
+
+            <button class="place-order" onclick="processPayment()">Konfirmasi Pesanan</button>
+        </div>
+    </section>
+
+    <footer class="section-p1">
+        <div class="col">
+            <img class="logo" src="img/LOGO Tailored.png.png" alt="" style="width:100px; margin-bottom: 20px;">
+            <h4>Contact</h4>
+            <p><strong>Address:</strong> Universitas Negeri Jakarta</p>
+            <p><strong>Phone:</strong> 0812 8888 6767</p>
+        </div>
+        <div class="copyright">
+            <p>© 2024, Tailored - Aesthetic Ecommerce</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="style.js"></script>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const orderItemsContainer = document.getElementById('order-items');
+        const finalTotalEl = document.getElementById('final-total');
+
+        function loadCheckout() {
+            let totalPrice = 0;
+
+            if (cart.length === 0) {
+                alert("Keranjang Anda kosong!");
+                window.location.href = 'shop.html';
+                return;
+            }
+
+            orderItemsContainer.innerHTML = '';
+            
+            cart.forEach(item => {
+                let priceString = String(item.price).replace(/[^0-9]/g, ''); 
+                let priceNum = parseFloat(priceString);
+                let subtotal = priceNum * item.quantity;
+                totalPrice += subtotal;
+
+                let itemRow = `
+                    <div class="order-item">
+                        <div class="item-info">
+                            <img src="${item.img}" alt="">
+                            <div>
+                                <span style="display:block; font-weight:600; color:#333;">${item.name}</span>
+                                <small>Size: ${item.size} x ${item.quantity}</small>
+                            </div>
+                        </div>
+                        <span style="font-weight:600;">Rp ${subtotal.toLocaleString('id-ID')}</span>
+                    </div>
+                `;
+                orderItemsContainer.innerHTML += itemRow;
+            });
+
+            finalTotalEl.innerText = "Rp " + totalPrice.toLocaleString('id-ID');
+        }
+
+        function processPayment() {
+            const requiredInputs = document.querySelectorAll('#paymentForm input[required]');
+            let isValid = true;
+            requiredInputs.forEach(input => {
+                if(!input.value) {
+                    isValid = false;
+                    input.style.borderColor = "red"; 
+                } else {
+                    input.style.borderColor = "#e1e1e1"; 
+                }
+            });
+
+            if(!isValid) {
+                alert("Mohon lengkapi data pengiriman yang wajib diisi.");
+                return;
+            }
+
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+            let message = "";
+
+            if(paymentMethod === 'cod') {
+                message = "Pesanan Diterima! Kurir kami akan segera mengirim paket Anda.";
+            } else {
+                message = "Terima kasih! Silakan cek WhatsApp Anda untuk instruksi pembayaran.";
+            }
+
+            alert(message);
+            
+            localStorage.removeItem('cart');
+            window.location.href = 'index.html';
+        }
+
+        loadCheckout();
+    </script>
+</body>
+</html>

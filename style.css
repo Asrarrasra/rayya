@@ -1,0 +1,683 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --font-main: 'Poppins', sans-serif;
+    --font-heading: 'Playfair Display', serif;
+    --bg-color: #faf9f6;
+    --text-color: #333;
+    --gold: #c5a059;
+    --navy: #041e42;
+    --grey-light: #e0e0e0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+#header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 80px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+/* --- HERO CAROUSEL --- */
+#hero-carousel {
+    width: 100%;
+    height: 90vh;
+    position: relative;
+    overflow: hidden; /* Menyembunyikan slide yang keluar area */
+}
+
+/* Style dasar tiap slide */
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center top;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 80px;
+    opacity: 0; /* Default sembunyi */
+    transition: opacity 0.8s ease-in-out; /* Animasi halus */
+    z-index: 1;
+}
+
+/* Slide yang sedang aktif */
+.hero-slide.active {
+    opacity: 1; /* Muncul */
+    z-index: 2;
+}
+
+/* Konten Teks (Sama seperti style Hero lama) */
+.hero-content h4 {
+    padding-bottom: 15px;
+    color: #fff;
+    font-size: 20px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.hero-content h1 {
+    color: #fff;
+    font-size: 64px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-content h1 span {
+    color: #c5a059; /* Aksen Emas */
+}
+
+.hero-content p {
+    color: #f0f0f0;
+    font-size: 16px;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+.hero-content button {
+    background-color: transparent;
+    color: #fff; 
+    border: 1px solid #fff;
+    padding: 14px 40px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+
+.hero-content button:hover {
+    background-color: #c5a059;
+    color: #fff;
+    border-color: #c5a059;
+}
+
+/* Tombol Navigasi (Panah) */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 20px;
+    border-radius: 50%;
+    transition: 0.3s;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slider-btn:hover {
+    background: #c5a059;
+}
+
+.prev-btn { left: 30px; }
+.next-btn { right: 30px; }
+
+/* Indikator Titik (Dots) */
+.slider-indicators {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dot.active, .dot:hover {
+    background-color: #c5a059;
+    transform: scale(1.2);
+}
+
+/* Responsive Slide */
+@media (max-width: 799px) {
+    #hero-carousel { height: 70vh; padding: 0 20px; }
+    .hero-slide { padding: 0 40px; background-position: 60% center; }
+    .hero-content h1 { font-size: 38px; }
+    .prev-btn { left: 10px; }
+    .next-btn { right: 10px; }
+}
+
+#navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#navbar li {
+    list-style: none;
+    padding: 0 20px;
+    position: relative;
+}
+
+#navbar li a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a1a1a;
+    transition: 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#navbar li a:hover,
+#navbar li a.active {
+    color: var(--gold);
+}
+
+/* --- PAGE HEADERS (Banner Atas Tiap Halaman) --- */
+
+#page-header {
+    background-image: url("img/banner/b1.jpg"); /* Default fallback */
+    width: 100%;
+    height: 40vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    padding: 14px;
+}
+
+#page-header h2 {
+    color: #fff;
+    font-size: 48px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+}
+
+#page-header p {
+    color: #f0f0f0;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+/* Khusus Header per Halaman (Bisa di override di HTML) */
+#page-header.blog-header { background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop'); }
+#page-header.about-header { background-image: url('https://images.unsplash.com/photo-1556906781-9a412961d28c?q=80&w=2070&auto=format&fit=crop'); }
+#page-header.contact-header { background-image: url('https://images.unsplash.com/photo-1596524430615-b46475ddff6e?q=80&w=2070&auto=format&fit=crop'); }
+
+/* --- PRODUCT CARDS (Aesthetic Style) --- */
+.section-p1 { padding: 40px 80px; }
+
+.pro-container {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 20px;
+    flex-wrap: wrap;
+}
+
+.pro {
+    width: 23%;
+    min-width: 250px;
+    padding: 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.03); /* Soft shadow */
+    margin: 15px 0;
+    transition: 0.2s ease;
+    background-color: #fff;
+    border: none;
+}
+
+.pro:hover {
+    box-shadow: 0 20px 30px rgba(0,0,0,0.08);
+    transform: translateY(-5px);
+}
+
+.pro img {
+    width: 100%;
+    border-radius: 12px;
+    filter: saturate(0.9); /* Sedikit vintage */
+}
+
+.pro .des {
+    text-align: left;
+    padding: 10px 0;
+}
+
+.pro .des span {
+    color: #888;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.pro .des h5 {
+    padding-top: 7px;
+    color: #1a1a1a;
+    font-size: 16px;
+    font-family: var(--font-main);
+    font-weight: 600;
+}
+
+.pro .des h4 {
+    padding-top: 7px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold); /* Harga Emas */
+    font-family: var(--font-main);
+}
+
+/* --- BUTTONS --- */
+button.normal {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 15px 30px;
+    color: #fff;
+    background-color: var(--gold);
+    border-radius: 4px;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button.normal:hover {
+    background-color: #a38243;
+}
+
+/* --- BLOG PAGE --- */
+#blog { padding: 150px 150px 0 150px; }
+#blog .blog-box {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    padding-bottom: 90px;
+}
+#blog .blog-img { width: 50%; margin-right: 40px; }
+#blog .blog-img img { width: 100%; height: 300px; object-fit: cover; border-radius: 10px; }
+#blog .blog-details { width: 50%; }
+#blog .blog-details h4 { font-size: 28px; color: #1a1a1a; margin-bottom: 10px; }
+#blog .blog-details p { font-size: 14px; color: #555; margin-bottom: 20px; line-height: 1.6; }
+
+/* --- ABOUT PAGE --- */
+#about-head { display: flex; align-items: center; }
+#about-head img { width: 50%; height: auto; border-radius: 10px; margin-right: 40px;}
+#about-head div { padding-left: 40px; }
+#about-head div h2 { font-size: 42px; margin-bottom: 20px; }
+#about-head div p { color: #555; line-height: 24px; }
+
+/* --- CONTACT PAGE --- */
+#contact-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+#contact-details .details { width: 40%; }
+#contact-details .details h2, #form-details form h2 { font-size: 26px; line-height: 35px; padding: 20px 0; }
+#contact-details .details li { list-style: none; display: flex; padding: 10px 0; }
+#contact-details .details li i { font-size: 14px; padding-right: 22px; }
+#contact-details .map { width: 55%; height: 400px; }
+#contact-details .map iframe { width: 100%; height: 100%; border-radius: 10px; border: none;}
+
+#form-details { margin: 30px; padding: 80px; border: 1px solid #e1e1e1; background: #fff; border-radius: 15px;}
+#form-details form { display: flex; flex-direction: column; align-items: flex-start; }
+#form-details form input, #form-details form textarea {
+    width: 100%; padding: 12px 15px; outline: none; margin-bottom: 20px;
+    border: 1px solid #e1e1e1; background-color: #fafafa;
+}
+
+/* --- FOOTER --- */
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    background-color: #fff; /* Footer putih bersih */
+    border-top: 1px solid #eee;
+}
+footer .col { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 20px; }
+footer h4 { font-size: 16px; padding-bottom: 20px; color: var(--navy); }
+footer p { font-size: 13px; margin: 0 0 8px 0; color: #555; }
+footer a { font-size: 13px; text-decoration: none; color: #555; margin-bottom: 10px; transition: 0.3s; }
+footer a:hover { color: var(--gold); padding-left: 5px; }
+
+/* Responsive */
+@media (max-width: 799px) {
+    .section-p1 { padding: 40px 40px; }
+    #navbar { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; position: fixed; top: 0; right: -300px; height: 100vh; width: 300px; background-color: #fff; box-shadow: 0 40px 60px rgba(0,0,0,0.1); padding: 80px 0 0 10px; transition: 0.3s; }
+    #navbar.active { right: 0; }
+    #navbar li { margin-bottom: 25px; }
+    #mobile { display: flex; align-items: center; }
+    #mobile i { color: #1a1a1a; font-size: 24px; padding-left: 20px; }
+    #close { display: initial; position: absolute; top: 30px; left: 30px; color: #222; font-size: 24px; }
+    #lg-bag { display: none; }
+    #blog { padding: 100px 20px 0 20px; }
+    #blog .blog-box { flex-direction: column; align-items: flex-start; }
+    #blog .blog-img { width: 100%; margin-right: 0px; margin-bottom: 30px; }
+    #blog .blog-details { width: 100%; }
+    #about-head { flex-direction: column; }
+    #about-head img { width: 100%; margin-bottom: 20px; }
+    #about-head div { padding-left: 0px; }
+    #contact-details { flex-direction: column; }
+    #contact-details .details { width: 100%; margin-bottom: 30px; }
+    #contact-details .map { width: 100%; }
+    #form-details { padding: 40px; margin: 10px; }
+}
+
+/* --- BANNER SECTION (Repair Services) --- */
+#banner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* Gambar background: Tumpukan kain/baju estetik */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1974&auto=format&fit=crop");
+    width: 100%;
+    height: 40vh; /* Tinggi banner */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Efek Parallax (Mewah) */
+    margin-top: 40px;
+}
+
+#banner h4 {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+#banner h2 {
+    color: #fff;
+    font-size: 30px;
+    padding: 10px 0;
+    margin-bottom: 20px;
+}
+
+#banner h2 span {
+    color: #c5a059; /* Warna Emas */
+    font-weight: 700;
+}
+
+#banner button {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 15px 30px;
+    color: #333;
+    background-color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: 0.2s;
+    text-transform: uppercase;
+    font-family: 'Poppins', sans-serif;
+}
+
+#banner button:hover {
+    background-color: #c5a059;
+    color: #fff;
+}
+
+/* --- CART BADGE (Angka di Keranjang) --- */
+#lg-bag a, #mobile a {
+    position: relative; /* Agar angka bisa menempel di ikon */
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #c5a059; /* Warna Emas */
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 6px;
+    border-radius: 50%;
+    line-height: 1;
+    min-width: 18px;
+    text-align: center;
+}
+
+/* Penyesuaian untuk tampilan Mobile */
+#mobile .cart-badge {
+    top: -5px;
+    right: 0px;
+}
+
+/* =========================================
+   PERBAIKAN IKON KERANJANG (CART BUTTON)
+========================================= */
+
+/* 1. Pastikan container produk posisinya relative */
+.pro {
+    position: relative; 
+}
+
+/* 2. Gaya untuk TOMBOL link pembungkus ikon (tag <a>) */
+.pro .cart-btn {
+    width: 40px;
+    height: 40px;
+    /* Membuat lingkaran */
+    border-radius: 50%; 
+    /* Warna background abu muda */
+    background-color: #f5f5f5; 
+    /* Warna ikon emas */
+    color: #c5a059; 
+    
+    /* Posisi absolut di pojok kanan bawah */
+    position: absolute;
+    bottom: 20px;
+    right: 10px;
+    
+    /* Agar ikon pas di tengah lingkaran */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none; /* Hapus garis bawah link */
+    
+    transition: 0.3s all ease;
+    z-index: 9; /* Pastikan di atas elemen lain */
+    border: 1px solid #f0f0f0; /* Garis tipis agar lebih tegas */
+}
+
+/* 3. Efek saat mouse diarahkan (Hover) */
+.pro .cart-btn:hover {
+    background-color: #c5a059; /* Background jadi emas */
+    color: #fff; /* Ikon jadi putih */
+    transform: scale(1.1); /* Sedikit membesar agar interaktif */
+}
+
+/* 4. Pastikan ukuran font ikon pas */
+.pro .cart-btn i {
+    font-size: 16px;
+}
+
+/* --- FEATURES SECTION (Improved) --- */
+#feature {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Posisi di tengah */
+    flex-wrap: wrap;
+    gap: 25px; /* Jarak antar kotak lebih rapi daripada margin */
+    padding: 60px 80px;
+    background-color: #fff; /* Pastikan background bersih */
+}
+
+#feature .fe-box {
+    width: 200px; /* Lebar kotak diperbesar sedikit */
+    text-align: center;
+    padding: 30px 15px; /* Padding dalam lebih lega */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03); /* Shadow sangat halus (Aesthetic) */
+    border: 1px solid #f0f0f0; /* Border abu sangat tipis */
+    border-radius: 8px; /* Sudut sedikit membulat */
+    margin: 0; /* Margin direset karena sudah pakai gap */
+    transition: all 0.3s ease;
+    background: #fff;
+    cursor: pointer;
+}
+
+#feature .fe-box:hover {
+    box-shadow: 0 10px 25px rgba(197, 160, 89, 0.15); /* Shadow emas halus saat hover */
+    transform: translateY(-8px); /* Efek naik ke atas */
+    border-color: #c5a059; /* Border berubah emas */
+}
+
+#feature .fe-box i {
+    font-size: 32px;
+    color: #c5a059; /* Warna Emas */
+    margin-bottom: 15px;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+#feature .fe-box:hover i {
+    transform: scale(1.1); /* Ikon membesar sedikit saat hover */
+}
+
+#feature .fe-box h6 {
+    display: inline-block;
+    padding: 8px 12px;
+    line-height: 1;
+    border-radius: 4px;
+    color: #333; /* Teks abu tua */
+    background-color: #faf9f6; /* Background teks cream sangat muda */
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 5px;
+}
+
+/* Responsive untuk HP */
+@media (max-width: 799px) {
+    #feature {
+        padding: 40px 20px;
+        justify-content: space-between; 
+    }
+    #feature .fe-box {
+        width: 48%; /* Di HP jadi 2 kolom */
+        margin-bottom: 15px;
+        padding: 20px 10px;
+    }
+}
+/* --- NEWSLETTER SECTION --- */
+#newsletter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    background-color: #222; /* Ganti biru tua jadi Dark Charcoal/Hitam Elegan */
+    background-image: url('https://www.transparenttextures.com/patterns/cubes.png'); /* Pattern halus opsional */
+    padding: 40px 80px;
+    margin: 40px 0;
+}
+
+#newsletter h4 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 5px; /* Jarak ke teks bawah */
+}
+
+#newsletter p {
+    font-size: 14px;
+    font-weight: 600;
+    color: #818ea0; /* Warna abu kebiruan agar mudah dibaca */
+    margin: 0; /* Hilangkan margin default */
+}
+
+#newsletter p span {
+    color: #c5a059; /* Warna Emas */
+}
+
+#newsletter .form {
+    display: flex;
+    width: 40%;
+}
+
+#newsletter input {
+    height: 3.125rem;
+    padding: 0 1.25em;
+    font-size: 14px;
+    width: 100%;
+    border: 1px solid transparent;
+    border-radius: 4px 0 0 4px; /* Sudut kiri bulat */
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+}
+
+#newsletter button {
+    background-color: #c5a059; /* Warna Emas */
+    color: #fff;
+    white-space: nowrap;
+    border-radius: 0 4px 4px 0; /* Sudut kanan bulat */
+    padding: 0 20px; /* Padding kiri kanan */
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: 0.3s;
+    text-transform: uppercase;
+    font-family: 'Poppins', sans-serif;
+}
+
+#newsletter button:hover {
+    background-color: #fff;
+    color: #222;
+}
+
+/* Responsive Newsletter untuk HP */
+@media (max-width: 799px) {
+    #newsletter {
+        padding: 40px 20px;
+    }
+    #newsletter .form {
+        width: 100%;
+        margin-top: 20px; /* Beri jarak di HP */
+    }
+}
